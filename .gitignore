@@ -1,4 +1,5 @@
 mitmproxy-ca-cert.cer
 mitmproxy-ca-cert.pem
 mitmproxy-ca.pem
-/certificates
+certificates/
+vendor/
