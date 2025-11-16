@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+package kafkaMessages;
+
+option go_package = "./;kafkaMessages";
+
+
+message SaveRequest {
+  string SessionID = 1;
+  string Url = 2;
+  string Method = 3;
+  map<string, string> Headers = 4;
+  string Body = 5;
+  google.protobuf.Timestamp Timestamp = 6;
+}

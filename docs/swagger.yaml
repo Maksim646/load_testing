@@ -1,0 +1,86 @@
+definitions:
+  dto.RecorderSession:
+    properties:
+      host:
+        type: string
+      port:
+        type: integer
+      sessionID:
+        type: string
+    type: object
+  dto.StartRecorderResponseDto:
+    properties:
+      sessionID:
+        type: string
+    type: object
+  dto.StopRecorderRequestDto:
+    properties:
+      session_id:
+        example: sess-abc123
+        type: string
+    type: object
+info:
+  contact:
+    email: adamov4391@mail.ru
+    name: Maxim Adamov
+    url: https://github.com/Maksim646
+paths:
+  /load_test/recorder/start:
+    post:
+      consumes:
+      - application/json
+      description: Start Recorder
+      parameters:
+      - description: Recorder input data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RecorderSession'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.StartRecorderResponseDto'
+      summary: Start Recorder
+      tags:
+      - Recorder
+  /load_test/recorder/stop:
+    post:
+      consumes:
+      - application/json
+      description: Stops an active recorder session and closes all WebSocket connections.
+      parameters:
+      - description: Recorder stop request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.StopRecorderRequestDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Returns status stopped
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: session_id required
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Session not found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Stop a recorder session
+      tags:
+      - Recorder
+swagger: "2.0"

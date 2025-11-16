@@ -1,0 +1,134 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "contact": {
+            "name": "Maxim Adamov",
+            "url": "https://github.com/Maksim646",
+            "email": "adamov4391@mail.ru"
+        }
+    },
+    "paths": {
+        "/load_test/recorder/start": {
+            "post": {
+                "description": "Start Recorder",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Recorder"
+                ],
+                "summary": "Start Recorder",
+                "parameters": [
+                    {
+                        "description": "Recorder input data",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.RecorderSession"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/dto.StartRecorderResponseDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/load_test/recorder/stop": {
+            "post": {
+                "description": "Stops an active recorder session and closes all WebSocket connections.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Recorder"
+                ],
+                "summary": "Stop a recorder session",
+                "parameters": [
+                    {
+                        "description": "Recorder stop request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.StopRecorderRequestDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Returns status stopped",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "session_id required",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Session not found",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "dto.RecorderSession": {
+            "type": "object",
+            "properties": {
+                "host": {
+                    "type": "string"
+                },
+                "port": {
+                    "type": "integer"
+                },
+                "sessionID": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.StartRecorderResponseDto": {
+            "type": "object",
+            "properties": {
+                "sessionID": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.StopRecorderRequestDto": {
+            "type": "object",
+            "properties": {
+                "session_id": {
+                    "type": "string",
+                    "example": "sess-abc123"
+                }
+            }
+        }
+    }
+}

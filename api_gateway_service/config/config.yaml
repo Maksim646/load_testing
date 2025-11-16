@@ -1,0 +1,42 @@
+serviceName: api_gateway_service
+grpc:
+  readerServicePort: :5004
+http:
+  port: :5001
+  development: true
+  basePath: /api/v1
+  loadTestPath: /api/v1/load_test
+  debugHeaders: false
+  httpClientDebug: false
+  debugErrorsResponse: true
+  ignoreLogUrls: [ "metrics" ]
+probes:
+  readinessPath: /ready
+  livenessPath: /live
+  port: :3001
+  pprof: :6001
+  prometheusPath: /metrics
+  prometheusPort: :8001
+  checkIntervalSeconds: 10
+logger:
+  level: debug
+  devMode: false
+  encoder: json
+  path: ./logs/api_gateway_service.log
+kafka:
+  brokers: [ "localhost:9092" ]
+  groupID: api_gateway_consumer
+  initTopics: true
+kafkaTopics:
+  recorderTraffic:
+    topicName: recorder_traffic
+    partitions: 10
+    replicationFactor: 1
+recorder:
+  defaultHost: "localhost"
+  defaultPort: 8888
+jaeger:
+  enable: true
+  serviceName: reader_service
+  hostPort: "localhost:6831"
+  logSpans: false

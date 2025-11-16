@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package writerToDbService;
+
+option go_package = "./;writerToDbService";
+
+import "write_to_db_messages.proto";
+import "google/protobuf/empty.proto";
+
+
+service writerToDbService {
+  rpc SaveRequest(SaveRequestReq) returns(google.protobuf.Empty);
+}

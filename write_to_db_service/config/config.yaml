@@ -1,0 +1,43 @@
+serviceName: write_to_db_service
+grpc:
+  port: :5004
+  development: true
+logger:
+  level: debug
+  devMode: false
+  encoder: json
+  path: ./logs/write_to_db_service.log
+kafka:
+  brokers: [ "localhost:9092" ]
+  groupID: api_gateway_consumer
+  initTopics: true
+kafkaTopics:
+  recorderTraffic:
+    topicName: recorder_traffic
+    partitions: 10
+    replicationFactor: 1
+redis:
+  addr: "localhost:6379"
+  password: "reddis"
+  db: 0
+  poolSize: 10
+probes:
+  readinessPath: /ready
+  livenessPath: /live
+  port: :3001
+  pprof: :6001
+  prometheusPath: /metrics
+  prometheusPort: :8001
+  checkIntervalSeconds: 10
+jaeger:
+  enable: true
+  serviceName: reader_service
+  hostPort: "localhost:6831"
+  logSpans: false
+sqlite:
+  dbPath: "./sqlite/scenarios.db"
+  migrationPath: "./sqlite/migration/migration.sql"
+
+
+
+
